@@ -1,0 +1,185 @@
+/* Mobile Layout (default) */
+.page1-container {
+  position: relative;
+  flex: 1;
+}
+
+/* Hide desktop layout on mobile */
+.stack-container {
+  display: none;
+}
+
+.box2 {
+  display: none;
+}
+
+/* Mobile: Show tablet-mobile layout */
+.tablet-mobile-layout {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 12px;
+}
+
+.box1-simple {
+  height: 100px;
+  width: 100%;
+  background-color: white;
+}
+
+.box2-simple {
+  height: 24px;
+  width: 100%;
+  background-color: orange;
+}
+
+.row-group-1,
+.row-group-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.boxA-simple,
+.boxB-simple,
+.boxC-simple {
+  height: 24px;
+  width: 100%;
+  background-color: white;
+}
+
+.column-small {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.boxS1-small,
+.boxS2-small,
+.boxS3-small {
+  height: 16px;
+  width: 16px;
+  background-color: blue;
+}
+
+/* Tablet Layout (min-width: 768px) */
+@media (min-width: 768px) {
+  .tablet-mobile-layout {
+    padding: 8px;
+    gap: 16px;
+  }
+
+  .box1-simple {
+    height: 120px;
+  }
+
+  .box2-simple {
+    height: 32px;
+  }
+
+  .row-group-1,
+  .row-group-2 {
+    flex-direction: row;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .boxA-simple,
+  .boxB-simple,
+  .boxC-simple {
+    height: 24px;
+    width: 120px;
+  }
+
+  .column-small {
+    gap: 4px;
+  }
+
+  .boxS1-small,
+  .boxS2-small,
+  .boxS3-small {
+    height: 12px;
+    width: 12px;
+  }
+}
+
+/* Desktop Layout (min-width: 1024px) */
+@media (min-width: 1024px) {
+  /* Hide tablet-mobile layout on desktop */
+  .tablet-mobile-layout {
+    display: none;
+  }
+
+  /* Show desktop layout */
+  .stack-container {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .main-row {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .box1 {
+    width: 80%;
+    height: 400px;
+    background-color: white;
+  }
+
+  .column-group {
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .boxA {
+    height: 24px;
+    width: 100%;
+    background-color: white;
+    padding-left: 12px;
+  }
+
+  .boxB {
+    height: 24px;
+    width: 100%;
+    background-color: white;
+    padding-right: 12px;
+  }
+
+  .boxC {
+    height: 24px;
+    width: 100%;
+    background-color: white;
+    padding-left: 12px;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  .boxS1,
+  .boxS2,
+  .boxS3 {
+    height: 40px;
+    width: 100%;
+    background-color: blue;
+  }
+
+  .box2 {
+    display: block;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 64px;
+    width: 64px;
+    background-color: orange;
+    z-index: 1000;
+  }
+}

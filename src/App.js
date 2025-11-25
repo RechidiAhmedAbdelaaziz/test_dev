@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+import NavBar from "./components/NavBar";
+import Page1 from "./components/Page1";
+import Page2 from "./components/Page2";
+import Page3 from "./components/Page3";
+import Page4 from "./components/Page4";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+	const [currentPage, setCurrentPage] = useState(1);
+
+	const renderPage = () => {
+		switch (currentPage) {
+			case 1:
+				return <Page1 />;
+			case 2:
+				return <Page2 />;
+			case 3:
+				return <Page3 />;
+			case 4:
+				return <Page4 />;
+			default:
+				return <Page1 />;
+		}
+	};
+
+	return (
+		<div className="App">
+			<NavBar currentPage={currentPage} setCurrentPage={setCurrentPage} />
+			<main className="main-content">{renderPage()}</main>
+		</div>
+	);
 }
 
 export default App;

@@ -1,0 +1,15 @@
+/* Pages 2, 3, 4 - Simple centered text */
+.page-simple {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 300px;
+}
+
+.page-simple p {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+}
